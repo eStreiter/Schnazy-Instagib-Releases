@@ -1,6 +1,8 @@
 # Schnazy Instagib
 
-A fast penguin arena shooter for Windows x64.
+[Watch gameplay, see the arenas and invite your friends](https://estreiter.github.io/Schnazy-Instagib-Releases/)
+
+A free penguin arena shooter for up to six players on Windows x64.
 
 ## [Download Schnazy Instagib for Windows](https://github.com/eStreiter/Schnazy-Instagib-Releases/releases/latest/download/SchnazyInstagibSetup.exe)
 
