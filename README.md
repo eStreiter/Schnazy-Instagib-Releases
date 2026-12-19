@@ -8,6 +8,8 @@ A free penguin arena shooter for up to six players on Windows x64.
 
 Run **SchnazyInstagibSetup.exe** once. Launch the game from your desktop or Start menu. The launcher checks for updates each time you open it. You don't need a GitHub login, a separate .NET install or an Epic launcher.
 
+Moving from the ZIP? Install once on the same Windows account to keep your rank, unlocks and settings. Use the new shortcut for updates. Check the version beside your rank on the main menu.
+
 This is an unsigned playtest build. Windows may display a publisher warning. [Release notes and SHA-256 checksums](https://github.com/eStreiter/Schnazy-Instagib-Releases/releases/latest) are available for each version.
 
 ## Play with friends
