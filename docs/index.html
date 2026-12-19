@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schnazy Instagib — Summit Game Studios</title>
+<meta name="description" content="One rail shot. One very fast penguin. A free Windows arena shooter for up to six friends. Host private matches or race four solo time trials.">
+<meta property="og:title" content="Schnazy Instagib">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Grab a railgun, pick a hat and get the squad together. Free for Windows.">
+<meta property="og:image" content="https://estreiter.github.io/Schnazy-Instagib-Releases/cover.jpg">
+<meta name="theme-color" content="#06151b">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="annex.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="top">
+<header><div class="wrap row"><a href="#top" class="studio"><img src="icon.png" alt="" width="45" height="45">Summit Game Studios</a><nav><a href="#arenas">Arenas</a><a href="#squad">Play together</a></nav></div></header>
+<div class="wrap hero">
+<div class="pitch">
+<h1><img src="logo.webp" alt="Schnazy Instagib"></h1>
+<p class="lead">One shot, one penguin down.</p>
+<p class="sub">Wall jump, boost and belly slide through five arenas in a railgun fight for up to six players.</p>
+<div class="actions">
+<a class="primary" href="https://github.com/eStreiter/Schnazy-Instagib-Releases/releases/latest/download/SchnazyInstagibSetup.exe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Download for Windows</a>
+<button id="show"><svg height="23" width="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke="currentColor" fill="none"/><path fill="currentColor" d="M9 6.8V17l9-5z"/></svg>Watch gameplay</button>
+</div>
+<p class="notes">Free playtest &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; <a href="https://github.com/eStreiter/Schnazy-Instagib-Releases/releases/latest">Release notes</a></p>
+</div>
+</div>
+</section>
+<section id="arenas" class="wrap">
+<div class="split"><h2>Pick your arena</h2><p>Free-for-all, Team Deathmatch or Uplink. In Uplink, charge your throw and sink the ball in the other team’s goal.</p></div>
+<div class="maps">
+<figure><img id="view" loading="lazy" alt="Breakwater" width="1280" height="720" src="map-breakwater.webp"><figcaption aria-live="polite">Breakwater</figcaption></figure>
+<div class="tabs" role="group" aria-label="Arena screenshots">
+<button aria-pressed="true" data-key="breakwater">Breakwater</button><button aria-pressed="false" data-key="meridian">Meridian</button><button aria-pressed="false" data-key="neomall">NeoMall</button><button aria-pressed="false" data-key="backrooms">Backrooms</button><button aria-pressed="false" data-key="annex">The Annex</button>
+</div></div>
+</section>
+<section id="squad"><div class="wrap">
+<h2>Get the squad together</h2>
+<ol>
+<li><h3>Install once</h3>Run the Windows installer. Open the game from the desktop shortcut to pick up updates. Everyone needs the same version.</li>
+<li><h3>Host a match</h3>Go to <b>Play → Multiplayer → Private</b>. Choose <b>Host private lobby</b> and send your friends the eight-character code.</li>
+<li><h3>Bring your friends</h3>Open the same Private tab, paste the code and select <b>Join lobby</b>. Ready up so the host can start the match.</li>
+</ol>
+<details><summary>Do I need an account?</summary><p>Online matches use Epic device sign-in with one PC per player. No GitHub login or Epic launcher required. For play on one network, choose LAN.</p></details>
+<details><summary>Can I play solo?</summary><p>Yes. Take on bots, practice drone shots in Free Skate or race the clock on four time trial courses. Local play works offline.</p></details>
+<details><summary>Why does Windows show a publisher warning?</summary><p>This playtest is unsigned. You can compare the installer’s SHA-256 with the published <a href="https://github.com/eStreiter/Schnazy-Instagib-Releases/releases/latest/download/SHA256SUMS.txt">checksums</a>.</p></details>
+</div></section>
+</main>
+<footer class="wrap row"><span>Summit Game Studios</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Gameplay"><form method="dialog"><span>Team play · Half speed</span><button autofocus>Close ×</button></form><video controls playsinline preload="none" aria-label="Teams leave cover in Breakwater and Meridian and contest the ball in the Annex" src="teams.mp4"></video></dialog>
+<script>
+const dialog=document.querySelector('dialog'), clip=document.querySelector('video');
+document.querySelector('#show').onclick=()=>{dialog.showModal();clip.play().catch(()=>{});};
+dialog.onclose=()=>clip.pause();
+const view=document.querySelector('#view'),caption=document.querySelector('figcaption');
+const choices=document.querySelectorAll('.tabs button');
+for (const button of choices) button.onclick=()=>{
+ for(const other of choices) other.setAttribute('aria-pressed',String(button===other));
+ view.src='map-'+button.dataset.key+'.webp';view.alt=caption.textContent=button.textContent;
+};
+</script></body></html>
